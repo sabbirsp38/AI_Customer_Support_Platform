@@ -1,0 +1,10 @@
+{
+  "name": "widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone embeddable support widget loader",
+  "main": "widget.js",
+  "scripts": {
+    "build": "node -e \"require('fs').copyFileSync('widget.js','../../apps/web/public/widget.js')\""
+  }
+}

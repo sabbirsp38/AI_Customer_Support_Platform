@@ -1,0 +1,22 @@
+(function () {
+  var current = document.currentScript;
+  if (!current) return;
+  var bot = current.getAttribute("data-bot");
+  if (!bot) return;
+  var origin = window.location.origin;
+  var appOrigin = new URL(current.src).origin;
+  var iframe = document.createElement("iframe");
+  iframe.title = "Support chat";
+  iframe.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
+  iframe.src = appOrigin + "/embed/" + encodeURIComponent(bot) + "?parent=" + encodeURIComponent(origin);
+  iframe.style.position = "fixed";
+  iframe.style.bottom = "16px";
+  iframe.style.right = "16px";
+  iframe.style.width = "360px";
+  iframe.style.height = "520px";
+  iframe.style.border = "0";
+  iframe.style.borderRadius = "16px";
+  iframe.style.boxShadow = "0 10px 30px rgba(15,23,42,.2)";
+  iframe.style.zIndex = "2147483647";
+  document.body.appendChild(iframe);
+})();
